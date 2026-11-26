@@ -1,0 +1,178 @@
+/* NusaStat — Indonesia in Numbers. One stylesheet for the whole site. */
+
+:root {
+  --ink: #1d2622;
+  --ink-soft: #4c5a53;
+  --paper: #faf7f0;
+  --card: #ffffff;
+  --line: #ddd6c6;
+  --teal: #0e4b44;
+  --teal-deep: #08322d;
+  --amber: #e8a33d;
+  --amber-soft: #fdf1d7;
+  --green: #1e7a4c;
+  --red: #b3372e;
+  --blue: #2f6da3;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; color: var(--teal-deep); }
+h1 { font-size: 2rem; margin: 0 0 8px; }
+h2 { font-size: 1.35rem; margin: 28px 0 10px; border-bottom: 2px solid var(--amber); padding-bottom: 6px; }
+h3 { font-size: 1.1rem; margin: 18px 0 6px; }
+p { margin: 0 0 12px; }
+a { color: var(--teal); }
+a:hover { color: var(--green); }
+
+.masthead { background: var(--teal-deep); color: #fff; }
+.masthead-inner {
+  max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: #fff; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 8px; background: var(--amber);
+  color: var(--teal-deep); font: 700 20px/1 Georgia, serif; align-self: center;
+}
+.brand-name { font: 700 24px/1 Georgia, serif; letter-spacing: 0.2px; }
+.brand-tag { font-size: 13px; color: #cfe3dc; }
+.mainnav { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.mainnav a {
+  color: #e8f0ec; text-decoration: none; font-size: 14.5px; font-weight: 600;
+  padding: 6px 10px; border-radius: 6px;
+}
+.mainnav a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.mainnav a.active { background: var(--amber); color: var(--teal-deep); }
+
+#app { max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px; }
+
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 720px; }
+.crumb { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 6px; }
+.crumb a { color: var(--ink-soft); }
+
+.audit-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px;
+}
+.audit-strip span {
+  background: var(--amber-soft); border: 1px solid #ecd9a8; border-radius: 999px;
+  padding: 4px 12px; font-size: 13.5px; font-weight: 600; color: #6b4d12;
+}
+
+.stat-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0;
+}
+.stat-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px 14px;
+}
+.stat-card .label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.stat-card .value { font: 700 30px/1.15 Georgia, serif; color: var(--teal-deep); margin: 6px 0 2px; }
+.stat-card .value small { font-size: 16px; color: var(--ink-soft); }
+.stat-card .delta { font-size: 14px; font-weight: 600; }
+.delta.up { color: var(--green); }
+.delta.down { color: var(--red); }
+.delta.flat { color: var(--ink-soft); }
+.stat-card .src { font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; margin: 16px 0;
+}
+.card h2:first-child, .card h3:first-child { margin-top: 0; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.two-col > * { min-width: 0; }
+
+.chart { width: 100%; height: auto; display: block; }
+.chart-note { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 10px 0; }
+table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+table.data th { background: var(--teal-deep); color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+table.data th.num, table.data td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tr:nth-child(even) td { background: #f4f0e6; }
+table.data tbody tr:hover td { background: var(--amber-soft); }
+table.data a { font-weight: 600; }
+
+.topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+.topic-card {
+  display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; text-decoration: none; color: var(--ink);
+}
+.topic-card:hover { border-color: var(--amber); box-shadow: 0 2px 10px rgba(8, 50, 45, 0.12); }
+.topic-card h3 { margin: 0 0 4px; }
+.topic-card p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.topic-card .count { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--teal); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+.toolbar input[type="search"] {
+  flex: 1 1 260px; font: inherit; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff;
+}
+.toolbar select { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.toolbar .result-count { font-size: 14px; color: var(--ink-soft); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px;
+  padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink);
+}
+.chip[aria-pressed="true"] { background: var(--teal-deep); color: #fff; border-color: var(--teal-deep); }
+
+.indicator-list { list-style: none; padding: 0; margin: 0; }
+.indicator-list li {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 18px; margin-bottom: 10px;
+}
+.indicator-list .ind-head { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.indicator-list .ind-name { font-weight: 700; font-size: 16.5px; }
+.indicator-list .ind-value { margin-left: auto; font: 700 22px/1.2 Georgia, serif; color: var(--teal-deep); white-space: nowrap; }
+.indicator-list .ind-meta { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+.indicator-list .ind-desc { margin: 6px 0 0; font-size: 14.5px; }
+
+.release-list { list-style: none; padding: 0; }
+.release-list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 16px; }
+.release-list .rel-date { flex: 0 0 118px; font-weight: 700; color: var(--teal-deep); font-size: 14px; }
+.release-list .rel-body { font-size: 14.5px; }
+.release-list .rel-src { color: var(--ink-soft); font-size: 13px; }
+
+.callout {
+  background: var(--amber-soft); border-left: 4px solid var(--amber);
+  padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14.5px;
+}
+.callout strong { color: var(--teal-deep); }
+
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.compare-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.compare-box select { width: 100%; font: inherit; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.vs-badge {
+  display: inline-block; background: var(--teal-deep); color: #fff; border-radius: 999px;
+  padding: 2px 12px; font-size: 13px; font-weight: 700;
+}
+
+.sitefoot { border-top: 1px solid var(--line); background: #f1ece0; }
+.sitefoot-inner { max-width: 1080px; margin: 0 auto; padding: 22px 20px 30px; font-size: 14px; color: var(--ink-soft); }
+.foot-note { font-size: 13px; }
+
+.missing { text-align: center; padding: 60px 0; }
+
+@media (max-width: 760px) {
+  .stat-grid, .topic-grid, .two-col, .compare-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.6rem; }
+  .brand-tag { display: none; }
+  .mainnav { margin-left: 0; }
+  .release-list li { flex-direction: column; gap: 2px; }
+  .release-list .rel-date { flex: none; }
+  table.data { font-size: 13.5px; }
+  table.data th, table.data td { padding: 7px 6px; }
+}
